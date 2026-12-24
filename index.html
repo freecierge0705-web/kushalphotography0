@@ -116,10 +116,25 @@ ul,ol{list-style:none}
 .filter[aria-pressed="true"]{color:#fff}
 .filter[aria-pressed="true"]::after{transform:scaleX(1)}
 
+/* Bifurcated by type: each category is its own slide-in group with a
+   centered ghost label over its row of images. */
+.work-groups{display:flex;flex-direction:column}
+.work-group{position:relative;border-top:1px solid var(--line-1);padding:clamp(50px,7vw,80px) 0 clamp(28px,4vw,46px);overflow:hidden;opacity:0;transition:opacity .9s var(--ease),transform .9s var(--ease);will-change:transform}
+.work-group[data-dir="left"]{transform:translateX(-10%)}
+.work-group[data-dir="right"]{transform:translateX(10%)}
+.work-group.in{opacity:1;transform:none}
+.work-group-label{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:0 var(--pad)}
+.work-group-label span{font-family:var(--font-display);font-weight:700;font-size:clamp(34px,9vw,160px);line-height:1;text-transform:uppercase;letter-spacing:.01em;color:rgba(255,255,255,.07);white-space:nowrap;text-align:center}
+.work-group-head{padding:0 var(--pad) 22px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--label);display:flex;justify-content:space-between;gap:16px}
+
 .grid{display:grid;grid-template-columns:1fr;gap:1px}
 @media (min-width:768px){.grid{grid-template-columns:1fr 1fr}}
 @media (min-width:1024px){.grid{grid-template-columns:1fr 1fr 1fr}}
 .card{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000;cursor:zoom-in;outline:1px solid var(--line-2)}
+.card-flash{position:absolute;top:0;left:0;right:0;z-index:4;padding:12px 14px;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-align:center;background:linear-gradient(rgba(0,0,0,.65),transparent);opacity:0;transition:opacity .35s var(--ease);pointer-events:none}
+.card-flash.show{opacity:1}
+.card-hotzone{position:absolute;top:0;left:0;right:0;height:26%;z-index:5}
+@media (prefers-reduced-motion:reduce){.work-group{opacity:1!important;transform:none!important;transition:none}}
 .card .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease-out}
 .card .media.focus-left{object-position:left}
 .card:hover .media{transform:scale(1.045)}
@@ -174,13 +189,13 @@ ul,ol{list-style:none}
 .about-person img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .about-vignette{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 28%,rgba(0,0,0,.1) 70%,rgba(0,0,0,.6) 100%)}
 .about-tags{position:absolute;inset:0;z-index:5}
-.about-tag{position:absolute;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;color:#fff;border:1px solid rgba(255,255,255,.4);padding:10px 18px;background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)transition:background .3s,color .3s,border-color .3s;white-space:nowrap}
+.about-tag{position:absolute;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;color:#fff;border:1px solid rgba(255,255,255,.4);padding:10px 18px;background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:background .3s,color .3s,border-color .3s;white-space:nowrap}
 .about-tag:hover,.about-tag[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
 .about-tag--origins{top:16%;left:12%}
 .about-tag--philosophy{top:14%;right:14%}
 .about-tag--practice{bottom:18%;right:16%}
 @media (max-width:640px){.about-tag{font-size:9px;padding:7px 12px}}
-.about-panel{position:absolute;inset:0;z-index:6;margin:auto;width:min(560px,86%);max-height:76%;overflow:auto;background:rgba(10,10,10,.68);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)border:1px solid rgba(255,255,255,.25);padding:clamp(24px,4vw,40px);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.about-panel{position:absolute;inset:0;z-index:6;margin:auto;width:min(560px,86%);max-height:76%;overflow:auto;background:rgba(10,10,10,.68);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);padding:clamp(24px,4vw,40px);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .about-panel.show{opacity:1;pointer-events:auto;transform:none}
 .about-panel .idx{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;color:var(--label);margin-bottom:10px}
 .about-panel h4{font-family:var(--font-display);font-weight:700;font-size:clamp(22px,3vw,32px);text-transform:uppercase;color:#fff;margin-bottom:14px}
@@ -192,7 +207,7 @@ ul,ol{list-style:none}
 .press{margin-top:14px}
 .press-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;color:var(--label);margin-bottom:12px;display:block}
 .press-links{display:flex;flex-wrap:wrap;gap:10px}
-.press a{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:#fff;border:1px solid rgba(255,255,255,.4);padding:10px 16px;background:rgba(0,0,0,.25);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)transition:background .3s,color .3s}
+.press a{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:#fff;border:1px solid rgba(255,255,255,.4);padding:10px 16px;background:rgba(0,0,0,.25);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:background .3s,color .3s}
 .press a:hover{background:#fff;color:#000}
 .block h4{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,2.6vw,30px);text-transform:uppercase;margin-bottom:10px}
 .block p{color:var(--body);font-size:15px;font-weight:300;max-width:620px}
@@ -342,7 +357,7 @@ footer button:hover{color:#fff}
     <span class="label">01 / Selected Work</span>
     <h2>THE WORK.</h2>
   </div>
-  <div class="filters" role="tablist" aria-label="Filter projects">
+  <div class="filters" role="tablist" aria-label="Jump to category">
     <button class="filter" aria-pressed="true" data-f="All">All</button>
     <button class="filter" aria-pressed="false" data-f="Fashion">Fashion</button>
     <button class="filter" aria-pressed="false" data-f="Filmmaking">Filmmaking</button>
@@ -350,8 +365,7 @@ footer button:hover{color:#fff}
     <button class="filter" aria-pressed="false" data-f="Landscape">Landscape</button>
     <button class="filter" aria-pressed="false" data-f="Post-Production">Post-Production</button>
   </div>
-  <div class="grid" id="grid"></div>
-  <p class="showing" id="showing"></p>
+  <div class="work-groups" id="workGroups"></div>
 </section>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
@@ -601,35 +615,62 @@ footer button:hover{color:#fff}
     {id:"city-veil",n:"28",title:"CITY VEIL — DUSK",role:"Photographer",cat:"Landscape",thumb:"land-city-veil.webp"}
   ];
 
-  const grid = document.getElementById('grid');
-  const showing = document.getElementById('showing');
-  let visible = projects.slice();
+  const workGroups = document.getElementById('workGroups');
+
+  /* Bifurcate by type — fixed order, alternating slide-in direction per the
+     sketch: Fashion←, Filmmaking→, Concerts←, Landscape→, Post-Production← */
+  const categoryOrder = [
+    {cat:'Fashion', dir:'left'},
+    {cat:'Filmmaking', dir:'right'},
+    {cat:'Concerts', dir:'left'},
+    {cat:'Landscape', dir:'right'},
+    {cat:'Post-Production', dir:'left'}
+  ];
 
   const cardHTML = p => `
     <article class="card" data-n="${p.n}" data-cat="${p.cat}" tabindex="0" role="button" aria-label="Open ${p.title}">
       <span class="num">${p.n} /</span>
-      <img class="media ${p.focus?'focus-left':''}" src="assets/media/${p.thumb}" alt="${p.title}" loading="lazy">
+      <div class="card-hotzone"></div>
+      <div class="card-flash">${p.cat}</div>
+      <img class="media ${p.focus?'focus-left':''}" src="assets/media/${p.thumb}" alt="${p.title}" loading="lazy" decoding="async">
       ${p.hoverVideo ? `<video class="hover-video" src="assets/media/${p.hoverVideo}" muted loop playsinline preload="none"></video>` : ''}
       <div class="tag"><span class="role">${p.cat} — ${p.role}</span><h3>${p.title}</h3></div>
     </article>`;
 
-  grid.innerHTML = projects.map(cardHTML).join('');
-
-  const applyFilter = f => {
-    visible = projects.filter(p => f === 'All' || p.cat === f);
-    document.querySelectorAll('.card').forEach(el => {
-      const show = f === 'All' || el.dataset.cat === f;
-      el.style.display = show ? '' : 'none';
-    });
-    showing.textContent = `SHOWING ${visible.length} / ${projects.length} PROJECTS`;
+  const groupHTML = ({cat, dir}) => {
+    const items = projects.filter(p => p.cat === cat);
+    if (!items.length) return '';
+    return `
+    <div class="work-group reveal-x" data-cat="${cat}" data-dir="${dir}" id="work-${cat.toLowerCase().replace(/[^a-z]+/g,'-')}">
+      <div class="work-group-head"><span>${cat}</span><span>${items.length} PROJECT${items.length===1?'':'S'}</span></div>
+      <div class="work-group-label" aria-hidden="true"><span>${cat}</span></div>
+      <div class="grid">${items.map(cardHTML).join('')}</div>
+    </div>`;
   };
-  applyFilter('All');
+
+  workGroups.innerHTML = categoryOrder.map(groupHTML).join('');
 
   document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => {
     document.querySelectorAll('.filter').forEach(b => b.setAttribute('aria-pressed','false'));
     btn.setAttribute('aria-pressed','true');
-    applyFilter(btn.dataset.f);
+    const target = btn.dataset.f === 'All'
+      ? document.getElementById('work')
+      : document.getElementById(`work-${btn.dataset.f.toLowerCase().replace(/[^a-z]+/g,'-')}`);
+    if (target) target.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
   }));
+
+  /* Flash the category name for 1s when the cursor crosses the top of a card */
+  document.querySelectorAll('.card').forEach(card => {
+    const hot = card.querySelector('.card-hotzone');
+    const flash = card.querySelector('.card-flash');
+    if (!hot || !flash) return;
+    let flashTimer = null;
+    hot.addEventListener('mouseenter', () => {
+      flash.classList.add('show');
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(() => flash.classList.remove('show'), 1000);
+    });
+  });
 
   /* Hover-video play/pause */
   document.querySelectorAll('.card').forEach(card => {
@@ -640,6 +681,7 @@ footer button:hover{color:#fff}
   });
 
   /* Lightbox */
+  const visible = projects;
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbCap = document.getElementById('lbCap');
@@ -661,8 +703,8 @@ footer button:hover{color:#fff}
   const closeLB = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.classList.remove('lock'); };
   const step = d => { lbIndex = (lbIndex + d + visible.length) % visible.length; render(); };
 
-  grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openLB(c.dataset.n); });
-  grid.addEventListener('keydown', e => { if ((e.key==='Enter'||e.key===' ') && e.target.classList.contains('card')) { e.preventDefault(); openLB(e.target.dataset.n); }});
+  workGroups.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openLB(c.dataset.n); });
+  workGroups.addEventListener('keydown', e => { if ((e.key==='Enter'||e.key===' ') && e.target.classList.contains('card')) { e.preventDefault(); openLB(e.target.dataset.n); }});
   document.getElementById('lbClose').addEventListener('click', closeLB);
   document.getElementById('lbPrev').addEventListener('click', () => step(-1));
   document.getElementById('lbNext').addEventListener('click', () => step(1));
@@ -750,6 +792,13 @@ footer button:hover{color:#fff}
   }), {threshold:.15, rootMargin:'0px 0px -60px 0px'});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   if (reduce) document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+
+  /* Reveal the work groups — slide in from their assigned side */
+  const workIo = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); workIo.unobserve(en.target); }
+  }), {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.work-group').forEach(el => workIo.observe(el));
+  if (reduce) document.querySelectorAll('.work-group').forEach(el => el.classList.add('in'));
 })();
 </script>
 </body>
