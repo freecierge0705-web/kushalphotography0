@@ -120,8 +120,7 @@ ul,ol{list-style:none}
    slides continuously — left-moving or right-moving per category — with
    a centered ghost label over the row, per the sketch. */
 .work-groups{display:flex;flex-direction:column}
-.work-group{position:relative;border-top:1px solid var(--line-1);padding:clamp(26px,3.6vw,40px) 0}
-.work-group-head{padding:0 var(--pad) 16px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--label);display:flex;justify-content:space-between;gap:16px;position:relative;z-index:4}
+.work-group{position:relative;padding:clamp(26px,3.6vw,40px) 0}
 .work-group-label{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:0 var(--pad)}
 .work-group-label span{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,6.4vw,110px);line-height:1;text-transform:uppercase;letter-spacing:.01em;color:rgba(255,255,255,.1);white-space:nowrap;text-align:center}
 
@@ -651,7 +650,6 @@ footer button:hover{color:#fff}
     const row = items.map(p => cardHTML(p, false)).join('') + items.map(p => cardHTML(p, true)).join('');
     return `
     <div class="work-group" data-cat="${cat}" id="work-${slug}">
-      <div class="work-group-head"><span>${cat}</span><span>${items.length} PROJECT${items.length===1?'':'S'}</span></div>
       <div class="work-group-label" aria-hidden="true"><span>${cat}</span></div>
       <div class="work-track-wrap">
         <div class="work-track" data-dir="${dir}" style="animation-duration:${duration}s">${row}</div>
