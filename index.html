@@ -116,25 +116,26 @@ ul,ol{list-style:none}
 .filter[aria-pressed="true"]{color:#fff}
 .filter[aria-pressed="true"]::after{transform:scaleX(1)}
 
-/* Bifurcated by type: each category is its own slide-in group with a
-   centered ghost label over its row of images. */
+/* Bifurcated by type: each category is its own single-row marquee that
+   slides continuously — left-moving or right-moving per category — with
+   a centered ghost label over the row, per the sketch. */
 .work-groups{display:flex;flex-direction:column}
-.work-group{position:relative;border-top:1px solid var(--line-1);padding:clamp(50px,7vw,80px) 0 clamp(28px,4vw,46px);overflow:hidden;opacity:0;transition:opacity .9s var(--ease),transform .9s var(--ease);will-change:transform}
-.work-group[data-dir="left"]{transform:translateX(-10%)}
-.work-group[data-dir="right"]{transform:translateX(10%)}
-.work-group.in{opacity:1;transform:none}
+.work-group{position:relative;border-top:1px solid var(--line-1);padding:clamp(26px,3.6vw,40px) 0}
+.work-group-head{padding:0 var(--pad) 16px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--label);display:flex;justify-content:space-between;gap:16px;position:relative;z-index:4}
 .work-group-label{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:0 var(--pad)}
-.work-group-label span{font-family:var(--font-display);font-weight:700;font-size:clamp(34px,9vw,160px);line-height:1;text-transform:uppercase;letter-spacing:.01em;color:rgba(255,255,255,.07);white-space:nowrap;text-align:center}
-.work-group-head{padding:0 var(--pad) 22px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--label);display:flex;justify-content:space-between;gap:16px}
+.work-group-label span{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,6.4vw,110px);line-height:1;text-transform:uppercase;letter-spacing:.01em;color:rgba(255,255,255,.1);white-space:nowrap;text-align:center}
 
-.grid{display:grid;grid-template-columns:1fr;gap:1px}
-@media (min-width:768px){.grid{grid-template-columns:1fr 1fr}}
-@media (min-width:1024px){.grid{grid-template-columns:1fr 1fr 1fr}}
-.card{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000;cursor:zoom-in;outline:1px solid var(--line-2)}
-.card-flash{position:absolute;top:0;left:0;right:0;z-index:4;padding:12px 14px;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-align:center;background:linear-gradient(rgba(0,0,0,.65),transparent);opacity:0;transition:opacity .35s var(--ease);pointer-events:none}
+.work-track-wrap{overflow:hidden;background:var(--line-2);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.work-track{display:flex;gap:1px;width:max-content;animation-name:workScroll;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+.work-track-wrap:hover .work-track{animation-play-state:paused}
+.work-track[data-dir="right"]{animation-direction:reverse}
+@keyframes workScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.work-track{animation:none}}
+
+.card{position:relative;aspect-ratio:1/1;overflow:hidden;background:#000;cursor:zoom-in;outline:1px solid var(--line-2);flex:0 0 auto;width:clamp(100px,14vw,180px)}
+.card-flash{position:absolute;top:0;left:0;right:0;z-index:4;padding:7px 8px;font-family:var(--font-mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-align:center;background:linear-gradient(rgba(0,0,0,.65),transparent);opacity:0;transition:opacity .35s var(--ease);pointer-events:none}
 .card-flash.show{opacity:1}
-.card-hotzone{position:absolute;top:0;left:0;right:0;height:26%;z-index:5}
-@media (prefers-reduced-motion:reduce){.work-group{opacity:1!important;transform:none!important;transition:none}}
+.card-hotzone{position:absolute;top:0;left:0;right:0;height:30%;z-index:5}
 .card .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease-out}
 .card .media.focus-left{object-position:left}
 .card:hover .media{transform:scale(1.045)}
@@ -142,11 +143,11 @@ ul,ol{list-style:none}
 .card:hover .hover-video{opacity:1}
 .card .ph-empty{position:absolute;inset:0;background:var(--ph-bg);display:flex;align-items:center;justify-content:center}
 .card .ph-empty b{font-family:var(--font-display);font-weight:700;font-size:clamp(80px,10vw,120px);color:transparent;-webkit-text-stroke:1px #2e2e2e}
-.card .tag{position:absolute;left:0;right:0;bottom:0;padding:16px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(transparent 50%,rgba(0,0,0,.75));opacity:0;transition:opacity .4s}
+.card .tag{position:absolute;left:0;right:0;bottom:0;padding:8px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(transparent 50%,rgba(0,0,0,.75));opacity:0;transition:opacity .4s}
 .card:hover .tag{opacity:1}
-.card .tag .role{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
-.card .tag h3{font-family:var(--font-display);font-weight:700;font-size:clamp(16px,1.6vw,22px);text-transform:uppercase}
-.card .num{position:absolute;top:14px;left:14px;font-family:var(--font-mono);font-size:11px;color:var(--label);z-index:2}
+.card .tag .role{font-family:var(--font-mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:var(--label)}
+.card .tag h3{font-family:var(--font-display);font-weight:700;font-size:11px;text-transform:uppercase;line-height:1.15}
+.card .num{position:absolute;top:8px;left:8px;font-family:var(--font-mono);font-size:9px;color:var(--label);z-index:2}
 .showing{padding:28px var(--pad) 0;font-family:var(--font-mono);font-size:11px;color:var(--label)}
 
 /* ===== LIGHTBOX ===== */
@@ -617,8 +618,10 @@ footer button:hover{color:#fff}
 
   const workGroups = document.getElementById('workGroups');
 
-  /* Bifurcate by type — fixed order, alternating slide-in direction per the
-     sketch: Fashion←, Filmmaking→, Concerts←, Landscape→, Post-Production← */
+  /* Bifurcate by type — fixed order, alternating slide direction per the
+     sketch: Fashion←, Filmmaking→, Concerts←, Landscape→, Post-Production←.
+     Each row is a single-line, 1:1-image marquee that keeps sliding on its
+     own (not a scroll-triggered reveal). */
   const categoryOrder = [
     {cat:'Fashion', dir:'left'},
     {cat:'Filmmaking', dir:'right'},
@@ -627,24 +630,32 @@ footer button:hover{color:#fff}
     {cat:'Post-Production', dir:'left'}
   ];
 
-  const cardHTML = p => `
-    <article class="card" data-n="${p.n}" data-cat="${p.cat}" tabindex="0" role="button" aria-label="Open ${p.title}">
+  const cardHTML = (p, dup) => {
+    const attrs = dup ? 'aria-hidden="true" tabindex="-1"' : `tabindex="0" role="button" aria-label="Open ${p.title}"`;
+    return `
+    <article class="card" data-n="${p.n}" data-cat="${p.cat}" ${attrs}>
       <span class="num">${p.n} /</span>
       <div class="card-hotzone"></div>
       <div class="card-flash">${p.cat}</div>
-      <img class="media ${p.focus?'focus-left':''}" src="assets/media/${p.thumb}" alt="${p.title}" loading="lazy" decoding="async">
+      <img class="media ${p.focus?'focus-left':''}" src="assets/media/${p.thumb}" alt="${dup?'':p.title}" loading="lazy" decoding="async">
       ${p.hoverVideo ? `<video class="hover-video" src="assets/media/${p.hoverVideo}" muted loop playsinline preload="none"></video>` : ''}
       <div class="tag"><span class="role">${p.cat} — ${p.role}</span><h3>${p.title}</h3></div>
     </article>`;
+  };
 
   const groupHTML = ({cat, dir}) => {
     const items = projects.filter(p => p.cat === cat);
     if (!items.length) return '';
+    const duration = Math.max(16, items.length * 5); // seconds — keeps per-image pace consistent
+    const slug = cat.toLowerCase().replace(/[^a-z]+/g,'-');
+    const row = items.map(p => cardHTML(p, false)).join('') + items.map(p => cardHTML(p, true)).join('');
     return `
-    <div class="work-group reveal-x" data-cat="${cat}" data-dir="${dir}" id="work-${cat.toLowerCase().replace(/[^a-z]+/g,'-')}">
+    <div class="work-group" data-cat="${cat}" id="work-${slug}">
       <div class="work-group-head"><span>${cat}</span><span>${items.length} PROJECT${items.length===1?'':'S'}</span></div>
       <div class="work-group-label" aria-hidden="true"><span>${cat}</span></div>
-      <div class="grid">${items.map(cardHTML).join('')}</div>
+      <div class="work-track-wrap">
+        <div class="work-track" data-dir="${dir}" style="animation-duration:${duration}s">${row}</div>
+      </div>
     </div>`;
   };
 
@@ -792,13 +803,6 @@ footer button:hover{color:#fff}
   }), {threshold:.15, rootMargin:'0px 0px -60px 0px'});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   if (reduce) document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
-
-  /* Reveal the work groups — slide in from their assigned side */
-  const workIo = new IntersectionObserver(entries => entries.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add('in'); workIo.unobserve(en.target); }
-  }), {threshold:.1, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.work-group').forEach(el => workIo.observe(el));
-  if (reduce) document.querySelectorAll('.work-group').forEach(el => el.classList.add('in'));
 })();
 </script>
 </body>
